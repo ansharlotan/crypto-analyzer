@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Trading Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Crypto Trading Assistant</h1>
+            <div class="status-indicator" id="status-indicator">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="status-text">Stopped</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <div class="input-group">
+                    <input type="text" id="symbol-input" placeholder="Enter symbol (e.g., BTCUSDT)" class="symbol-input">
+                    <button id="analyze-btn" class="btn btn-primary">Analyze</button>
+                </div>
+                
+                <div class="monitoring-controls">
+                    <input type="text" id="monitor-symbols" placeholder="Symbols to monitor (comma separated)" class="monitor-input">
+                    <button id="start-monitoring" class="btn btn-success">Start Monitoring</button>
+                    <button id="stop-monitoring" class="btn btn-danger" disabled>Stop Monitoring</button>
+                </div>
+            </section>
+
+            <!-- Performance Dashboard -->
+            <section class="dashboard">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Symbols Monitored</h3>
+                        <div class="metric-value" id="symbols-count">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Signals Generated</h3>
+                        <div class="metric-value" id="signals-count">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Last Update</h3>
+                        <div class="metric-value" id="last-update">Never</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>System Status</h3>
+                        <div class="metric-value" id="system-status">Stopped</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Real-time Signals Display -->
+            <section class="signals-section">
+                <h2>📊 Live Trading Signals</h2>
+                <div class="signals-container" id="signals-container">
+                    <div class="no-signals" id="no-signals">
+                        No signals yet. Start monitoring or analyze a symbol to see signals.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Signal History Table -->
+            <section class="history-section">
+                <div class="section-header">
+                    <h2>📈 Signal History</h2>
+                    <button id="refresh-history" class="btn btn-secondary">Refresh</button>
+                </div>
+                <div class="table-container">
+                    <table class="signals-table" id="signals-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Symbol</th>
+                                <th>Direction</th>
+                                <th>Type</th>
+                                <th>Confidence</th>
+                                <th>Entry Price</th>
+                                <th>Take Profit</th>
+                                <th>Stop Loss</th>
+                                <th>Reasoning</th>
+                            </tr>
+                        </thead>
+                        <tbody id="signals-table-body">
+                            <!-- Signal rows will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Performance Chart -->
+            <section class="chart-section">
+                <h2>📊 Signal Distribution</h2>
+                <div class="chart-container">
+                    <canvas id="signalChart" width="400" height="200"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loading-overlay">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container" id="toast-container"></div>
+    </div>
+
+    <!-- Signal Modal -->
+    <div class="modal" id="signal-modal">
+        <div class="modal-content">
+            <span class="close" id="modal-close">&times;</span>
+            <h2>Signal Details</h2>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+anthropic==0.64.0
+requests==2.32.3
+python-dotenv==1.0.1
+pandas==2.3.1
+numpy==2.3.2
+ccxt==4.4.99
+ta==0.10.2
+schedule==1.2.1
+colorama==0.4.6
+python-dateutil==2.8.2
+flask==3.0.3
+flask-socketio==5.3.6
+flask-cors==5.0.0
